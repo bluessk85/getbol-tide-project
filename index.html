@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>갯벌과 조석 프로젝트 수업</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="title-block">
+        <p class="eyebrow">초등 6학년 과학 프로젝트</p>
+        <h1>물이 오가면 갯벌은 어떻게 살아날까?</h1>
+        <p class="lead">이미지와 영상을 관찰해 밀물과 썰물의 공통 특징을 찾고, 조석 원리를 Canva 바이브 코딩으로 구현한 뒤 갯벌의 가치와 환경 문제 해결안을 발표합니다.</p>
+      </div>
+      <nav class="top-nav" aria-label="주요 활동">
+        <a href="#flow">수업 흐름</a>
+        <a href="#lab">조석 실험실</a>
+        <a href="#observe">관찰 기록</a>
+        <a href="#code">Canva 코딩</a>
+        <a href="#getbol">갯벌 조사</a>
+        <a href="#pbl">문제 해결</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="flow" class="band">
+        <div class="section-heading">
+          <p class="eyebrow">Project Map</p>
+          <h2>하나의 프로젝트로 묶은 6차시 흐름</h2>
+        </div>
+        <ol class="flow-grid">
+          <li>
+            <strong>1. 관찰</strong>
+            <span>만조와 간조 사진, 타임랩스, 조석표에서 변하는 것과 변하지 않는 것을 찾습니다.</span>
+          </li>
+          <li>
+            <strong>2. 원리 발견</strong>
+            <span>밀물, 썰물, 만조, 간조, 조차를 학생 언어로 정리합니다.</span>
+          </li>
+          <li>
+            <strong>3. 구현</strong>
+            <span>Canva Code에 과학 규칙과 상호작용을 넣어 조석 시뮬레이터를 만듭니다.</span>
+          </li>
+          <li>
+            <strong>4. 조사</strong>
+            <span>모둠별로 갯벌의 특징, 생물, 가치, 위협 요인을 조사합니다.</span>
+          </li>
+          <li>
+            <strong>5. 문제 해결</strong>
+            <span>갯벌 이용과 보호가 충돌하는 상황을 문제기반학습으로 해결합니다.</span>
+          </li>
+          <li>
+            <strong>6. 발표</strong>
+            <span>시뮬레이터, 조사 근거, 해결 제안을 묶어 3분 발표를 합니다.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="lab" class="band lab-band">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive Lab</p>
+          <h2>조석 실험실</h2>
+          <p>우주에서 본 태양·지구·달의 배치와 우리 해안의 물 높이를 함께 보며 조석 원리를 관찰합니다.</p>
+        </div>
+        <div class="lab-layout">
+          <div class="sim-panel">
+            <canvas id="tideCanvas" width="960" height="540" aria-label="태양, 지구, 달 배치와 조석 변화 개념 모형"></canvas>
+            <div class="reading-strip" aria-live="polite">
+              <div>
+                <span>현재 상태</span>
+                <strong id="tideState">관찰 중</strong>
+              </div>
+              <div>
+                <span>우리 해안 물 높이</span>
+                <strong id="waterReadout">0%</strong>
+              </div>
+              <div>
+                <span>달-태양 배열</span>
+                <strong id="alignmentReadout">확인 중</strong>
+              </div>
+            </div>
+          </div>
+          <div class="control-panel">
+            <label class="slider-label" for="timeSlider">
+              <span>지구 자전: 우리 해안 시간</span>
+              <output id="timeOutput">06:00</output>
+            </label>
+            <input id="timeSlider" type="range" min="0" max="24" step="0.25" value="6">
+
+            <label class="slider-label" for="moonSlider">
+              <span>달의 공전 위치</span>
+              <output id="moonOutput">삭 0일</output>
+            </label>
+            <input id="moonSlider" type="range" min="0" max="29.5" step="0.5" value="0">
+
+            <div class="phase-presets" aria-label="달 위상 빠른 선택">
+              <button type="button" data-phase="0">삭</button>
+              <button type="button" data-phase="7.4">상현</button>
+              <button type="button" data-phase="14.8">보름</button>
+              <button type="button" data-phase="22.1">하현</button>
+            </div>
+
+            <div class="concept-note">
+              <strong>이 모형의 뜻</strong>
+              <p id="conceptText">물이 가장 높아지는 때를 만조, 가장 낮아지는 때를 간조라고 합니다. 물이 들어오는 흐름은 밀물, 빠져나가는 흐름은 썰물입니다.</p>
+            </div>
+            <div class="model-note">
+              <strong>정확도 안내</strong>
+              <p>이 화면은 원리를 이해하기 위한 개념 모형입니다. 달의 조석 효과를 1.00, 태양의 조석 효과를 약 0.46으로 두어 계산하지만, 실제 물때는 해안선 모양, 바다 깊이, 마찰, 바람, 기압의 영향을 받습니다. 실제 체험 전에는 국립해양조사원 조석표를 확인합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="observe" class="band">
+        <div class="section-heading">
+          <p class="eyebrow">Observation Board</p>
+          <h2>이미지와 영상에서 공통 특징 찾기</h2>
+          <p>교사가 준비한 사진, 영상, 조석표를 보고 학생들이 직접 특징을 찾는 기록판입니다. 입력한 내용은 이 브라우저에 저장됩니다.</p>
+        </div>
+        <div class="observation-grid">
+          <article class="source-card">
+            <h3>사진 1: 만조</h3>
+            <p>바닷물이 높아져 갯벌이 거의 보이지 않는 장면을 관찰합니다.</p>
+            <textarea id="obs-high" data-save placeholder="물의 높이, 사람의 활동, 보이는 생물, 해안선 위치를 적어 보세요."></textarea>
+          </article>
+          <article class="source-card">
+            <h3>사진 2: 간조</h3>
+            <p>바닷물이 빠져 갯벌이 드러난 장면을 관찰합니다.</p>
+            <textarea id="obs-low" data-save placeholder="드러난 땅의 모양, 물길, 구멍, 생물 흔적을 적어 보세요."></textarea>
+          </article>
+          <article class="source-card">
+            <h3>영상: 타임랩스</h3>
+            <p>시간이 지나며 같은 장소의 물 높이가 어떻게 바뀌는지 봅니다.</p>
+            <textarea id="obs-video" data-save placeholder="반복되는 변화, 빠르기, 사람이 조심해야 할 점을 적어 보세요."></textarea>
+          </article>
+          <article class="source-card">
+            <h3>자료: 조석표</h3>
+            <p>만조와 간조 시각이 매일 조금씩 달라진다는 점을 확인합니다.</p>
+            <textarea id="obs-table" data-save placeholder="오늘의 만조/간조 시각, 안전하게 갯벌에 들어갈 수 있는 시간을 적어 보세요."></textarea>
+          </article>
+        </div>
+        <div class="claim-builder">
+          <h3>우리 모둠의 과학 주장</h3>
+          <div class="claim-grid">
+            <label>공통 특징
+              <textarea id="claim-pattern" data-save placeholder="예: 같은 장소라도 시간에 따라 물 높이가 크게 달라진다."></textarea>
+            </label>
+            <label>과학 원리
+              <textarea id="claim-principle" data-save placeholder="예: 달과 태양의 인력이 바닷물을 끌어당겨 조석이 나타난다."></textarea>
+            </label>
+            <label>근거
+              <textarea id="claim-evidence" data-save placeholder="사진, 영상, 조석표에서 본 근거를 2가지 이상 적어 보세요."></textarea>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" class="band code-band">
+        <div class="section-heading">
+          <p class="eyebrow">Vibe Coding With Canva</p>
+          <h2>Canva에서 구현할 코딩 미션</h2>
+          <p>학생은 완성품을 꾸미는 데서 멈추지 않고, 과학 규칙이 화면에서 작동하는지 확인합니다.</p>
+        </div>
+        <div class="mission-grid">
+          <article class="mission-card">
+            <h3>미션 A. 조석 시뮬레이터</h3>
+            <p>슬라이더를 움직이면 바닷물 높이와 갯벌 노출 정도가 바뀌는 화면을 만듭니다.</p>
+            <textarea id="prompt-a" readonly>초등학교 6학년 과학 수업에서 쓸 조석 개념 시뮬레이터를 만들어줘. 화면은 우주에서 본 태양, 지구, 달의 배치와 해안에서 본 바다와 갯벌을 함께 보여줘. 학생이 지구 자전 시간 슬라이더와 달의 공전 위치를 조작하면 우리 해안의 물 높이와 만조/간조/밀물/썰물 상태가 바뀌게 해줘. 달과 태양이 한 줄에 가까우면 사리, 직각에 가까우면 조금이 된다는 설명을 넣어줘. 실제 조석 예보가 아니라 원리를 이해하는 개념 모형이며, 실제 체험 전에는 국립해양조사원 조석표를 확인해야 한다고 표시해줘. 디자인은 초등학생이 읽기 쉬운 한국어, 큰 글자, 안전한 색 대비로 만들어줘.</textarea>
+            <button type="button" data-copy="prompt-a">프롬프트 복사</button>
+          </article>
+          <article class="mission-card">
+            <h3>미션 B. 갯벌 생물 탐정</h3>
+            <p>갯벌 생물을 누르면 서식 환경, 먹이, 갯벌에서 하는 역할이 나타나는 카드 앱을 만듭니다.</p>
+            <textarea id="prompt-b" readonly>초등학교 6학년이 갯벌 생물을 조사한 뒤 발표에 쓸 수 있는 인터랙티브 카드 앱을 만들어줘. 카드에는 칠게, 농게, 갯지렁이, 조개, 저어새 같은 예시 생물이 있고, 카드를 누르면 사는 곳, 먹이, 갯벌 생태계에서 하는 역할, 보호해야 하는 까닭이 나타나게 해줘. 학생이 직접 내용을 수정할 수 있도록 빈 카드 2개도 넣어줘. 한국어로 만들고, 생물 이름과 역할이 한눈에 보이게 구성해줘.</textarea>
+            <button type="button" data-copy="prompt-b">프롬프트 복사</button>
+          </article>
+          <article class="mission-card">
+            <h3>미션 C. 갯벌 보호 제안서</h3>
+            <p>문제 상황, 과학 근거, 해결 방법, 기대 효과가 보이는 캠페인형 웹 포스터를 만듭니다.</p>
+            <textarea id="prompt-c" readonly>갯벌을 이용하면서 보호하는 방법을 제안하는 초등학생용 웹 포스터를 만들어줘. 포스터에는 문제 상황, 왜 중요한지, 과학 근거, 우리가 할 수 있는 행동, 지역 사회에 부탁할 점을 넣어줘. 갯벌의 가치는 생물 다양성, 탄소 저장, 오염물질 정화, 체험과 어업 같은 생활 가치로 정리해줘. 발표할 때 사용할 수 있도록 3분 발표 순서도 함께 보여줘.</textarea>
+            <button type="button" data-copy="prompt-c">프롬프트 복사</button>
+          </article>
+        </div>
+        <div class="prompt-frame">
+          <h3>나만의 프롬프트 설계틀</h3>
+          <label>내가 만들 결과물
+            <input id="my-product" data-save type="text" placeholder="예: 만조와 간조를 비교하는 퀴즈 앱">
+          </label>
+          <label>꼭 들어갈 과학 규칙
+            <input id="my-rule" data-save type="text" placeholder="예: 물이 들어오면 갯벌 면적은 줄어든다.">
+          </label>
+          <label>사용자가 조작할 것
+            <input id="my-interaction" data-save type="text" placeholder="예: 시간 슬라이더, 생물 카드 클릭">
+          </label>
+          <label>성공 기준
+            <input id="my-success" data-save type="text" placeholder="예: 친구가 밀물과 썰물을 구분할 수 있다.">
+          </label>
+        </div>
+      </section>
+
+      <section id="getbol" class="band">
+        <div class="section-heading">
+          <p class="eyebrow">Group Inquiry</p>
+          <h2>갯벌 조사하기</h2>
+          <p>모둠마다 한 가지 초점을 정해 조사하고, 서로의 조사 결과를 합쳐 갯벌의 전체 가치를 봅니다.</p>
+        </div>
+        <div class="topic-grid">
+          <article>
+            <h3>1모둠: 갯벌의 특징</h3>
+            <p>바닷물이 빠지면 드러나고, 물길과 진흙·모래가 섞이며, 생물 흔적이 많습니다.</p>
+          </article>
+          <article>
+            <h3>2모둠: 갯벌 생물</h3>
+            <p>게, 조개, 갯지렁이, 물새 등 다양한 생물이 먹이 관계를 이룹니다.</p>
+          </article>
+          <article>
+            <h3>3모둠: 갯벌의 가치</h3>
+            <p>생물 다양성, 어업과 체험, 탄소 저장, 오염물질 정화, 해안 보호 기능을 조사합니다.</p>
+          </article>
+          <article>
+            <h3>4모둠: 갯벌의 위기</h3>
+            <p>무분별한 개발, 쓰레기, 과도한 채집, 기후 변화, 안전 문제를 근거와 함께 봅니다.</p>
+          </article>
+        </div>
+        <div class="research-board">
+          <h3>모둠 조사 기록</h3>
+          <label>조사 질문
+            <textarea id="research-question" data-save placeholder="우리 모둠은 무엇을 밝히고 싶은가요?"></textarea>
+          </label>
+          <label>찾은 근거
+            <textarea id="research-evidence" data-save placeholder="믿을 수 있는 자료에서 찾은 사실과 출처를 적습니다."></textarea>
+          </label>
+          <label>발표에 넣을 한 문장
+            <textarea id="research-sentence" data-save placeholder="우리 모둠의 핵심 메시지를 한 문장으로 적습니다."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section id="pbl" class="band pbl-band">
+        <div class="section-heading">
+          <p class="eyebrow">Problem Based Learning</p>
+          <h2>환경 문제로 이어지는 PBL</h2>
+          <p>갯벌을 이용하는 사람과 보호하려는 사람이 모두 납득할 수 있는 해결안을 만듭니다.</p>
+        </div>
+        <div class="scenario">
+          <h3>문제 상황</h3>
+          <p>우리 지역 갯벌 체험장이 인기를 얻고 있습니다. 하지만 쓰레기, 어린 생물 채집, 물때를 몰라 생기는 안전 문제, 개발 요구가 함께 늘어났습니다. 마을 회의에서 “갯벌을 이용하면서도 지키는 약속”을 만들기로 했습니다.</p>
+        </div>
+        <div class="solution-grid">
+          <label>이해관계자
+            <textarea id="pbl-people" data-save placeholder="어민, 관광객, 학생, 지역 주민, 지자체, 갯벌 생물..."></textarea>
+          </label>
+          <label>가장 중요한 문제
+            <textarea id="pbl-problem" data-save placeholder="근거를 들어 한 가지 문제를 정합니다."></textarea>
+          </label>
+          <label>우리의 해결 제안
+            <textarea id="pbl-solution" data-save placeholder="규칙, 캠페인, 시설, 안내 자료, 조사 활동 등"></textarea>
+          </label>
+          <label>예상 효과와 한계
+            <textarea id="pbl-effect" data-save placeholder="무엇이 좋아지고, 무엇을 더 확인해야 하나요?"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section id="materials" class="band material-band">
+        <div class="section-heading">
+          <p class="eyebrow">Materials</p>
+          <h2>수업 자료 바로가기</h2>
+        </div>
+        <div class="material-links">
+          <a href="teacher-guide.html">교사용 수업안 열기</a>
+          <a href="student-workbook.html">학생용 학습지 열기</a>
+          <button type="button" id="clearSaved">입력 기록 지우기</button>
+        </div>
+        <div class="source-list">
+          <h3>교사용 추천 출처</h3>
+          <ul>
+            <li><a href="https://www.khoa.go.kr/" target="_blank" rel="noreferrer">국립해양조사원</a> - 조석, 조류, 바다갈라짐 등 해양 관측 자료</li>
+            <li><a href="https://www.meis.go.kr/" target="_blank" rel="noreferrer">해양환경정보포털</a> - 갯벌, 해양환경, 생태 정보</li>
+            <li><a href="https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=10&amp;docSeq=66057&amp;menuSeq=971" target="_blank" rel="noreferrer">해양수산부 제2차 갯벌기본계획</a> - 갯벌 관리, 복원, 안전, 활용 정책</li>
+            <li><a href="https://www.unesco.org/en/world-heritage/list" target="_blank" rel="noreferrer">UNESCO World Heritage List</a> - 한국의 갯벌 세계유산 정보</li>
+            <li><a href="https://www.canva.com/newsroom/" target="_blank" rel="noreferrer">Canva Newsroom</a> - Canva AI와 Canva Code 관련 공식 소식</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
